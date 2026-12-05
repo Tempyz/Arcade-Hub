@@ -105,8 +105,8 @@ button:focus-visible{outline:3px solid #8ab4ff;outline-offset:2px}
 @media(max-width:760px){#sc-home{flex-direction:column;justify-content:flex-start;text-align:center;padding-top:62px;padding-bottom:40px;gap:20px}.hl{align-items:center}.ttl{transform-origin:center}.hr{width:100%;max-width:420px}.foot{position:static}}
 @media(max-height:480px) and (min-width:761px){.emb svg{width:84px}.ttl{font-size:clamp(40px,8vw,64px)}.hl{gap:8px}.prof{padding:12px;gap:9px}.cta{padding:11px 18px}.btn3{padding:8px}.st{padding:6px 4px}}
 /* setup */
-#sc-setup,#sc-how{align-items:stretch;justify-content:flex-start;gap:14px;padding:calc(14px + env(safe-area-inset-top,0px)) clamp(12px,3vw,32px) 24px;max-width:1120px;width:100%;text-align:left}
-#sc-setup{padding-bottom:0}
+#sc-setup,#sc-how,#sc-lobby,#sc-mp,#sc-mode{align-items:stretch;justify-content:flex-start;gap:14px;padding:calc(14px + env(safe-area-inset-top,0px)) clamp(12px,3vw,32px) 24px;max-width:1120px;width:100%;text-align:left}
+#sc-setup,#sc-lobby,#sc-mp{padding-bottom:0}
 .top{width:100%}.top h2{font-size:clamp(20px,3.4vw,30px);font-weight:400;margin:0}
 .back{color:#fff;border:1px solid var(--ln);background:rgba(255,255,255,.1);padding:9px 14px;border-radius:12px;font-weight:800}
 .sec h3{margin:0 0 8px;font-size:11px;letter-spacing:1.8px;text-transform:uppercase;opacity:.6}
@@ -162,11 +162,10 @@ button:focus-visible{outline:3px solid #8ab4ff;outline-offset:2px}
 
 #sc-res{justify-content:flex-start}#sc-res #rs{margin-top:auto}#sc-res .mm{margin-bottom:auto}
 @media(max-height:480px){#sc-res{gap:10px;padding:12px}.rescard{padding:12px 16px;gap:4px}.winav{width:90px;height:96px}.winav .av svg{width:52px;height:auto}.crown{font-size:22px;top:-6px}.rays{inset:-30px}.trophy{font-size:44px}.wn{font-size:36px}.board{gap:4px;margin-top:2px}.brow{padding:4px 10px;font-size:14px}.kick{font-size:11px}}
-#sc-mp input{width:100%;box-sizing:border-box;padding:12px;font:800 18px system-ui;text-align:center;border-radius:12px;border:1.5px solid var(--ln);background:var(--bg);color:var(--fg)}
-.lr{display:flex;align-items:center;gap:10px;padding:4px;font-weight:800}.lr small{opacity:.6;font-weight:600}
-#sc-lobby .card,#sc-mp .card{display:flex;flex-direction:column;gap:8px;align-items:center}
-#sc-lobby select{padding:8px;border-radius:10px;border:1.5px solid var(--ln);background:var(--bg);color:var(--fg);font:inherit;max-width:100%}
-.msw{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.msw i{width:28px;height:28px;border-radius:50%;cursor:pointer;border:3px solid transparent}.msw i.on{border-color:var(--fg)}
+#sc-mp input{width:100%;box-sizing:border-box;padding:12px;font:800 20px system-ui;text-align:center;border-radius:12px;border:1.5px solid var(--ln);background:rgba(255,255,255,.08);color:#fff}#mpc{letter-spacing:.3em;text-transform:uppercase}
+.opts select{width:100%;padding:9px;border-radius:10px;border:1.5px solid var(--ln);background:rgba(255,255,255,.08);color:#fff;font:inherit;font-weight:700}.opts option{color:#000}
+.mc:disabled:not(.on),.opts .sg:disabled:not(.on){opacity:.5}.pc .mut{font-size:11px}.pc .chip{text-align:center}
+.pm{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:14px;width:100%;max-width:720px;margin:auto}.pm .mc{width:auto;padding:22px;gap:6px;box-shadow:0 0 0 2px var(--mc)}.pm .ic{font-size:54px}.pm .mc b{font-size:26px}.pm .mc small{font-size:13px;line-height:1.4;white-space:normal}
 </style></head><body>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js"></script><script>window.Peer||document.write('<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"><\/script>')</script><canvas id="c"></canvas>
 <div id="ctl"></div>
@@ -177,7 +176,7 @@ button:focus-visible{outline:3px solid #8ab4ff;outline-offset:2px}
 <div class="emb"><svg viewBox="0 0 120 62" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="#4d8dff"><circle cx="28" cy="14" r="7"/><path d="M28 21v18M28 39l-9 15M28 39l9 15M28 27l19-3M47 24l16-12" /></g><g stroke="#ff4d6d"><circle cx="92" cy="14" r="7"/><path d="M92 21v18M92 39l-9 15M92 39l9 15M92 27l-19-3M73 24l-16-12"/></g><path class="sp" d="M60 1v7M60 17v6M50 12h7M63 12h7" stroke="#ffd45a" stroke-width="3.5"/></svg></div>
 <h1 class="ttl dsp"><span class="t1">Stick</span><span class="t2">Brawl</span></h1>
 <div class="tag">ARENA DUEL STICKMAN · 1–4 PETARUNG</div>
-<button class="cta dsp" onclick="show('setup')">▶ MAIN</button><button class="btn3" style="width:100%" onclick="mpOpen()">🌐 Multiplayer Online<small>Main bareng teman lintas perangkat · kode room</small></button>
+<button class="cta dsp" onclick="show('mode')">▶ MAIN</button>
 <div class="two3"><button class="btn3" onclick="quick()">⚡ Main Cepat<small id="qsum"></small></button><button class="btn3" onclick="openSet()">⚙ Pengaturan<small>Suara · Efek · Level</small></button><button class="btn3" onclick="show('how')">❓ Cara Main<small>Kontrol &amp; mode</small></button></div>
 </div>
 <div class="hr"><div class="prof" id="prof"></div></div>
@@ -209,17 +208,18 @@ button:focus-visible{outline:3px solid #8ab4ff;outline-offset:2px}
 <div class="tile"><b>🎭 Karakter</b>Pilih warna, topi, dan gaya: Ninja, Baja, Amuk, Penembak. AI memakai gaya acak.</div>
 </div><p class="sub" id="hint"></p>
 </div>
+<div class="scr" id="sc-mode"><div class="top"><button class="back" onclick="show('home')">← Kembali</button><h2 class="dsp">Pilih Cara Main</h2><span></span></div>
+<div class="pm"><button class="mc" style="--mc:#2e7bff" onclick="show('setup')"><span class="ic">🎮</span><b class="dsp">Single Player</b><small>Main di perangkat ini · 1–4 petarung, lawan AI atau gantian</small></button>
+<button class="mc" style="--mc:#22c55e" onclick="mpOpen()"><span class="ic">🌐</span><b class="dsp">Multiplayer</b><small>Main online dengan teman lintas perangkat · buat room atau gabung pakai kode</small></button></div></div>
 <div class="scr" id="sc-mp"><div class="top"><button class="back" onclick="mpBack()">← Kembali</button><h2 class="dsp">Multiplayer Online</h2><span></span></div>
-<div class="card"><h3>Nama</h3><input id="mpn" maxlength="8" placeholder="Nama kamu"></div>
-<div class="card"><h3>Kode room</h3><input id="mpc" maxlength="6" placeholder="KODE" style="letter-spacing:.3em;text-transform:uppercase"><p class="mut" id="mpi">Buat room baru, atau masukkan kode teman lalu Gabung.</p></div>
-<div class="two" style="width:min(100%,460px)"><button class="btn2" onclick="mpHost()">🏠 Buat Room</button><button class="btn2" onclick="mpJoin()">🔗 Gabung</button></div>
-<p class="sub">Tanpa server sendiri (WebRTC). Maks 4 pemain, perangkat/browser apa saja.</p></div>
-<div class="scr" id="sc-lobby"><div class="top"><button class="back" onclick="mpLeave()">← Keluar</button><h2 class="dsp">Lobby</h2><span></span></div>
-<div class="card"><h3>Kode room</h3><div class="dsp" id="lbc" style="font-size:42px;letter-spacing:.2em">----</div><button class="sg" id="lbcp" onclick="mpCopy()">📋 Salin link undangan</button></div>
-<div class="card"><h3>Pemain</h3><div id="lbl"></div></div>
-<div class="card"><h3>Karaktermu</h3><div class="msw" id="lbs"></div><div class="seg"><button class="sg" id="lbh" onclick="mpLook('h')"></button><button class="sg" id="lbst" onclick="mpLook('s')"></button></div></div>
-<div class="card" id="lbcfg"></div>
-<button class="cta dsp" id="lbgo" onclick="mpStart()">▶ MULAI</button><p class="sub" id="lbhint"></p></div>
+<div class="opts"><div class="card"><h3>Nama kamu</h3><input id="mpn" maxlength="8" placeholder="Petarung"></div><div class="card"><h3>Kode room</h3><input id="mpc" maxlength="6" placeholder="KODE"></div></div>
+<p class="mdesc" id="mpi">Buat room baru, atau masukkan kode dari temanmu lalu Gabung.</p>
+<div class="sticky"><div class="sum">🌐 Maks 4 pemain · lintas perangkat</div><div style="display:flex;gap:8px"><button class="back" onclick="mpJoin()">🔗 Gabung</button><button class="cta sm dsp" onclick="mpHost()">🏠 BUAT ROOM</button></div></div></div>
+<div class="scr" id="sc-lobby"><div class="top"><button class="back" onclick="mpLeave()">← Keluar</button><h2 class="dsp" id="lbt">Lobby</h2><button class="back" id="lbcp" onclick="mpCopy()">📋 Undang</button></div>
+<div class="sec"><h3>Mode permainan</h3><div id="lbm" class="modes"></div><p class="mdesc" id="lbd"></p></div>
+<div class="sec"><h3>Petarung &amp; karakter</h3><div id="lbp" class="pgrid"></div></div>
+<div class="opts" id="lbo"></div>
+<div class="sticky"><div class="sum" id="lbsum"></div><button class="cta sm dsp" id="lbgo" onclick="mpStart()">▶ MULAI</button></div></div>
 <div class="scr" id="sc-res"><div id="rs"></div>
 <div class="mm"><button class="cta dsp" onclick="go()">↻ MAIN LAGI</button><div class="two3"><button class="btn3" onclick="show('setup')">⚙ Atur ulang</button><button class="btn3" onclick="show('home')">⌂ Menu utama</button></div></div>
 </div>
@@ -598,7 +598,7 @@ show('home');demoStart();requestAnimationFrame(loop);
 </script><script>
 (()=>{
 const $$=id=>document.getElementById(id),r1=v=>Math.round(v*10)/10,esc=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-let net=null,isH=0,code='',myId='',mySlot=0,pl=[],cfg={gm:0,mp:-1,tw:3,lv:1,ai:1},me={c:0,h:0,s:0},seen={},INP={},sn=0,lastRx=0,lastK='',lastKT=0,OB=null,CHb=null,SLb=null,lastRid=-1,busy=0,endShown=0,gt=0,jt=0;
+let net=null,isH=0,code='',myId='',mySlot=0,pl=[],cfg={gm:0,mp:-1,tw:3,lv:1,as:[0,1,0,0]},me={c:0,h:0,s:0},seen={},INP={},sn=0,lastRx=0,lastK='',lastKT=0,OB=null,CHb=null,SLb=null,lastRid=-1,busy=0,endShown=0,gt=0,jt=0;
 const resOrig=$$('sc-res').querySelector('.mm').innerHTML;
 const KP=['i','x','y','vx','vy','f','hp','mx','c','sty','hat','dead','iv','g','ph','at','fl','w','am','sk','sd','hs','rg','bm','tm','kd','bz','en','dash'],RN={x:1,y:1,vx:1,vy:1,ph:1,hp:1};
 function mpNet(cd,role,cb){const PJ=window.Peer;if(!PJ){cb('PeerJS gagal dimuat. Cek internet lalu muat ulang.');return null}
@@ -620,26 +620,26 @@ function demo(){const m=MP;MP=0;demoStart();MP=m}
 function setCol(p,c){const tk=new Set(pl.filter(q=>q!==p).map(q=>q.c));c=((c%8)+8)%8;for(let k=0;k<8&&tk.has(c);k++)c=(c+1)%8;p.c=c}
 function fail(){const n=net;net=null;busy=0;if(n)try{n.close()}catch(e){}exitRoom()}
 window.mpOpen=()=>{show('mp');try{$$('mpn').value=localStorage.getItem('sb_nick')||''}catch(e){}};
-window.mpBack=()=>show('home');
+window.mpBack=()=>show('mode');
 window.mpHost=()=>{if(busy||net)return;let cd=cc()||Math.random().toString(36).slice(2,6).toUpperCase();$$('mpc').value=cd;code=cd;busy=1;info('Membuat room…');enterRoom();
-const n=net=mpNet(cd,'host',err=>{if(err){info(err);fail();return}busy=0;isH=1;mySlot=0;myId='H';pl=[{id:'H',n:nick(),slot:0,c:me.c,h:me.h,s:me.s}];cfg={gm:opt.gm||0,mp:opt.mp??-1,tw:opt.tw||3,lv,ai:1};if(n)n.onmessage=hOn;show('lobby');lob()});if(!n){fail()}};
+const n=net=mpNet(cd,'host',err=>{if(err){info(err);fail();return}busy=0;isH=1;mySlot=0;myId='H';pl=[{id:'H',n:nick(),slot:0,c:me.c,h:me.h,s:me.s}];cfg={gm:opt.gm||0,mp:opt.mp??-1,tw:opt.tw||3,lv,as:[0,1,0,0]};if(n)n.onmessage=hOn;show('lobby');lob()});if(!n){fail()}};
 window.mpJoin=()=>{if(busy||net)return;const cd=cc();if(!cd){info('Masukkan kode room.');return}code=cd;busy=1;info('Menghubungkan…');enterRoom();myId=Math.random().toString(36).slice(2,9);
 const n=net=mpNet(cd,'guest',err=>{if(err){info(err);fail()}});if(!n){fail();return}
 n.onopen=()=>{busy=0;sendHi();info('Terhubung. Menunggu host…')};n.onmessage=gOn;lastRx=performance.now();jt=setTimeout(()=>{if(net&&!pl.some(p=>p.id==myId))info('Host tidak ditemukan. Pastikan kode benar dan host sudah membuat room.')},9000)};
 const sendHi=()=>send({t:'hi',id:myId,n:nick(),c:me.c,h:me.h,s:me.s});
 function lob(){send({t:'lob',pl,cfg});lobRender()}
-function lobRender(){$$('lbc').textContent=code;const mine=pl.find(p=>p.id==myId)||me;
-$$('lbl').innerHTML=pl.map(p=>`<div class="lr">${avatar(p.c,p.h,p.s,34)}<span style="color:${PAL[p.c]}">${esc(p.n)}</span><small>${p.slot==0?'host':''}${p.id==myId?' · kamu':''}</small></div>`).join('')+(cfg.ai?`<div class="lr"><small>+ AI mengisi slot kosong (maks ${cfg.ai})</small></div>`:'');
-$$('lbs').innerHTML=PAL.map((p,k)=>`<i class="${k==mine.c?'on':''}" style="background:${p}" onclick="mpLook('c',${k})"></i>`).join('');$$('lbh').textContent='🎩 '+HATS[mine.h];$$('lbst').textContent=ST[mine.s].i+' '+ST[mine.s].n;
-const g=GM[cfg.gm],c=$$('lbcfg'),LV=['Mudah','Normal','Sulit'];
-if(isH)c.innerHTML=`<h3>Pengaturan (host)</h3><select onchange="mpCfg('gm',+this.value)">${GM.map((m,i)=>`<option value="${i}" ${i==cfg.gm?'selected':''}>${m.i} ${m.n}</option>`).join('')}</select><p class="mut">${g.d}</p><select onchange="mpCfg('mp',+this.value)"><option value="-1">🎲 Arena acak</option>${MAPS.map((m,i)=>`<option value="${i}" ${i==cfg.mp?'selected':''}>${m.n}</option>`).join('')}</select><div class="seg">${[1,3,5].map(w=>`<button class="sg ${w==cfg.tw?'on':''}" onclick="mpCfg('tw',${w})">${w} ronde</button>`).join('')}</div><div class="seg">${LV.map((l,i)=>`<button class="sg ${i==cfg.lv?'on':''}" onclick="mpCfg('lv',${i})">AI ${l}</button>`).join('')}</div><div class="seg"><button class="sg" onclick="mpCfg('ai',${Math.max(0,cfg.ai-1)})">−</button><b>${cfg.ai} AI</b><button class="sg" onclick="mpCfg('ai',${Math.min(3,cfg.ai+1)})">+</button></div>`;
-else c.innerHTML=`<h3>Pengaturan</h3><p>${g.i} ${g.n} · ${cfg.mp<0?'Arena acak':MAPS[cfg.mp].n} · ${cfg.tw} ronde · AI ${LV[cfg.lv]} ×${cfg.ai}</p>`;
-$$('lbgo').style.display=isH?'':'none';$$('lbhint').textContent=isH?pl.length+' pemain di room. Bagikan kode atau link undangan.':'Menunggu host memulai…'}
-window.mpCfg=(k,v)=>{if(!isH)return;cfg[k]=v;lob()};
+function lobRender(){const LVN=['Mudah','Normal','Sulit'],on=isH,G=GM[cfg.gm];$$('lbt').textContent='Room '+code;
+$$('lbm').innerHTML=GM.map((g,i)=>`<button class="mc ${i==cfg.gm?'on':''}" style="--mc:${MC[i]}" ${on?`onclick="mpCfg('gm',${i})"`:'disabled'}><span class="ic">${g.i}</span><b class="dsp">${g.n}</b><small>${g.min}–4 pemain</small></button>`).join('');$$('lbd').textContent=G.d;
+$$('lbp').innerHTML=[0,1,2,3].map(i=>{const p=pl.find(q=>q.slot==i),ai=!p&&cfg.as[i];
+if(p){const my=p.id==myId;return `<div class="pc" style="--c:${PAL[p.c]}"><div class="pc-top"><div class="av">${avatar(p.c,p.h,p.s,46)}</div><div class="pi"><b class="dsp">${esc(p.n)}</b><div class="mut">${p.slot==0?'👑 Host':'Pemain'}${my?' · kamu':''}</div></div></div>`+(my?`<div class="sw">${PAL.map((c,k)=>`<i class="${k==p.c?'on':''}" style="background:${c}" onclick="mpLook('c',${k})"></i>`).join('')}</div><div class="chips"><button class="chip" onclick="mpLook('h')">🎩 ${HATS[p.h]}</button><button class="chip" onclick="mpLook('s')">${ST[p.s].i} ${ST[p.s].n}</button></div>`:`<div class="chips"><span class="chip">🎩 ${HATS[p.h]}</span><span class="chip">${ST[p.s].i} ${ST[p.s].n}</span></div>`)+'</div>'}
+return `<div class="pc ${ai?'':'off'}" style="--c:${PAL[i]}"><div class="pc-top"><div class="av">${avatar(i,0,0,46)}</div><b class="dsp">${ai?'AI':'Kosong'}</b></div>`+(on?`<div class="tp">${['Kosong','AI'].map((l,k)=>`<button class="${(ai?1:0)==k?'on':''}" onclick="mpCfg('as',${i},${k})">${l}</button>`).join('')}</div>`:'')+`<div class="mut">${ai?'Diisi AI':'Menunggu pemain gabung'}</div></div>`}).join('');
+$$('lbo').innerHTML=`<div class="card"><h3>Level AI</h3><div class="seg">${LVN.map((l,i)=>`<button class="sg ${i==cfg.lv?'on':''}" ${on?`onclick="mpCfg('lv',${i})"`:'disabled'}>${l}</button>`).join('')}</div></div>`+(cfg.gm==2||cfg.gm==3?'':`<div class="card"><h3>Menang dalam</h3><div class="seg">${[1,3,5].map(w=>`<button class="sg ${w==cfg.tw?'on':''}" ${on?`onclick="mpCfg('tw',${w})"`:'disabled'}>${w} ronde</button>`).join('')}</div></div>`)+`<div class="card"><h3>Arena</h3>${on?`<select onchange="mpCfg('mp',+this.value)"><option value="-1">🎲 Acak</option>${MAPS.map((m,i)=>`<option value="${i}" ${i==cfg.mp?'selected':''}>${m.n}${m.w?' · luas':''}</option>`).join('')}</select>`:`<b>${cfg.mp<0?'🎲 Acak':MAPS[cfg.mp].n}</b>`}</div>`;
+const m=mkSlots(),a=m.sl.filter(x=>x==2).length;$$('lbsum').textContent=on?`${G.i} ${G.n} · ${pl.length}P${a?' + '+a+' AI':''}`:'Menunggu host memulai…';$$('lbgo').style.display=on?'':'none'}
+window.mpCfg=(k,v,w)=>{if(!isH)return;if(k=='as')cfg.as[v]=w;else cfg[k]=v;lob()};
 window.mpLook=(k,v)=>{const m=pl.find(p=>p.id==myId)||me;let c=m.c,h=m.h,s=m.s;if(k=='c')c=v;else if(k=='h')h=(h+1)%HATS.length;else s=(s+1)%ST.length;me={c,h,s};if(isH){const p=pl[0];p.h=h;p.s=s;setCol(p,c);lob()}else send({t:'look',id:myId,c,h,s})};
-window.mpCopy=()=>{const b=$$('lbcp'),tx=/^https?:/.test(location.protocol)?location.origin+location.pathname+'?room='+code:code;try{navigator.clipboard.writeText(tx).then(()=>b.textContent='✓ Tersalin',()=>b.textContent='Salin kode manual: '+code)}catch(e){b.textContent='Kode: '+code}setTimeout(()=>b.textContent='📋 Salin link undangan',1800)};
+window.mpCopy=()=>{const b=$$('lbcp'),tx=/^https?:/.test(location.protocol)?location.origin+location.pathname+'?room='+code:code;try{navigator.clipboard.writeText(tx).then(()=>b.textContent='✓ Tersalin',()=>b.textContent='Salin kode manual: '+code)}catch(e){b.textContent='Kode: '+code}setTimeout(()=>b.textContent='📋 Undang',1800)};
 function hOn(e){const d=e.data;if(!d||!d.t)return;seen[d.id]=performance.now();
-if(d.t=='hi'){let p=pl.find(q=>q.id==d.id);if(!p){const slot=[1,2,3].find(x=>!pl.some(q=>q.slot==x));if(slot==null||MPP){send({t:'full',id:d.id});return}p={id:d.id,n:String(d.n||'Pemain').slice(0,8),slot,c:0,h:(d.h|0)%HATS.length,s:(d.s|0)%ST.length};pl.push(p);setCol(p,d.c|0);lob()}}
+if(d.t=='hi'){let p=pl.find(q=>q.id==d.id);if(!p){const slot=[1,2,3].filter(x=>!pl.some(q=>q.slot==x)).sort((a,b)=>cfg.as[a]-cfg.as[b])[0];if(slot==null||MPP){send({t:'full',id:d.id});return}p={id:d.id,n:String(d.n||'Pemain').slice(0,8),slot,c:0,h:(d.h|0)%HATS.length,s:(d.s|0)%ST.length};pl.push(p);setCol(p,d.c|0);lob()}}
 else if(d.t=='look'){const p=pl.find(q=>q.id==d.id);if(p){p.h=(d.h|0)%HATS.length;p.s=(d.s|0)%ST.length;setCol(p,d.c|0);lob()}}
 else if(d.t=='in'){const p=pl.find(q=>q.id==d.id),I=p&&INP[p.slot];if(I&&Array.isArray(d.k)){I.c=d.k;I.h=I.h.map((v,i)=>v|d.k[i])}}
 else if(d.t=='bye')drop(d.id)}
@@ -652,7 +652,7 @@ else if(d.t=='tolobby'){if(MPG||scr=='res')toLobby()}
 else if(d.t=='full'&&d.id==myId)leave('Room penuh atau sedang bermain.')
 else if(d.t=='bye')leave('Host menutup room.')}
 function mkSlots(){const sl=[0,0,0,0],nz=[],lk=[],used=new Set();for(const p of pl){sl[p.slot]=1;nz[p.slot]=p.n;lk[p.slot]={c:p.c,h:p.h,s:p.s};used.add(p.c)}
-let want=Math.max(cfg.ai,GM[cfg.gm].min-pl.length);for(let i=0;i<4&&want>0;i++)if(!sl[i]){sl[i]=2;want--}
+for(let i=0;i<4;i++)if(!sl[i]&&cfg.as[i])sl[i]=2;let n=sl.filter(x=>x).length;for(let i=0;i<4&&n<GM[cfg.gm].min;i++)if(!sl[i]){sl[i]=2;n++}
 for(let i=0;i<4;i++){if(sl[i]==2){let c=0;while(used.has(c)&&c<7)c++;used.add(c);lk[i]={c,h:0,s:0}}else if(!sl[i])lk[i]={c:i,h:0,s:0}}
 return{sl,nz,lk,cfg}}
 function enter(m){slots=m.sl;NAMES=m.nz||[];CH2=m.lk;gm=m.cfg.gm;opt.gm=gm;opt.tw=m.cfg.tw;opt.mp=m.cfg.mp;lv=m.cfg.lv;hum=[mySlot];sc=[0,0,0,0];dm=0;newBest=0;
